@@ -1,6 +1,6 @@
-# CodeXClear — Vite + React 18 Website
+# plutonea — Vite + React 18 Website
 
-Public-facing marketing website for **CodeXClear.com**, built with:
+Public-facing marketing website for **plutonea.com**, built with:
 
 - **Vite 6** (fast dev server + optimised build)
 - **React 18.3** — functional components, hooks only
@@ -92,11 +92,11 @@ All prefixed with `VITE_` (Vite convention — accessible via `import.meta.env.V
 
 | Variable | Default | Description |
 |---|---|---|
-| `VITE_API_BASE_URL` | `https://codexclear.com` | .NET Core API base URL |
-| `VITE_LOGIN_URL` | `https://login.codexclear.com/login` | Angular app login |
-| `VITE_REGISTER_URL` | `https://login.codexclear.com/register` | Angular app register |
-| `VITE_INVOICE_APP_URL` | `https://login.codexclear.com/login?app=invoice` | Invoice app |
-| `VITE_MUSIC_APP_URL` | `https://login.codexclear.com/login?app=music` | Music app |
+| `VITE_API_BASE_URL` | `https://plutonea.com` | .NET Core API base URL |
+| `VITE_LOGIN_URL` | `https://login.plutonea.com/login` | Angular app login |
+| `VITE_REGISTER_URL` | `https://login.plutonea.com/register` | Angular app register |
+| `VITE_INVOICE_APP_URL` | `https://login.plutonea.com/login?app=invoice` | Invoice app |
+| `VITE_MUSIC_APP_URL` | `https://login.plutonea.com/login?app=music` | Music app |
 
 ---
 
@@ -169,3 +169,16 @@ location / {
   try_files $uri $uri/ /index.html;
 }
 ```
+
+
+## Unified Plutonea Portal
+
+The marketing site and the Home Services / Next Deal portal now run from this React app. Portal modules are grouped by business area:
+
+- `src/features/classifieds` — Next Deal listings, ad details, filters, chats, and posting.
+- `src/features/home-services` — customer booking, partner workspace, and service catalog screens.
+- `src/plutonea` — shared authentication, API client, app shell, state, and portal-only styles.
+
+The portal uses same-origin routes such as `/classifieds` and `/home-services`; Vercel rewrites these paths to the SPA entry page. Marketing-site Quick Contact and contact requests continue using `VITE_API_BASE_URL`. The Plutonea portal API has its own setting: `VITE_PLUTONEA_API_URL` (local development is configured to `https://localhost:7085`; production points to the existing Plutonea API host). Keep Google Picker settings optional and add them only if Drive browsing is enabled.
+
+Invoice Manager links to `https://billing.plutonea.com/login?returnUrl=%2F`.

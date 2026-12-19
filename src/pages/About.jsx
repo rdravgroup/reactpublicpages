@@ -13,12 +13,12 @@ const VALUES = [
 ]
 
 const TIMELINE = [
-  { year:'2019', t:'CodeXClear Founded',           d:'Started as a software consultancy in Lucknow focused on Angular and .NET Core.' },
+  { year:'2019', t:'plutonea Founded',           d:'Started as a software consultancy in Lucknow focused on Angular and .NET Core.' },
   { year:'2021', t:'First Enterprise Client',       d:'Landed first enterprise client. Team expanded to 15 engineers.' },
   { year:'2022', t:'Invoice Manager Launched',      d:'Launched as a standalone SaaS product — now used by 100+ businesses.' },
   { year:'2023', t:'Cloud Practice Launched',       d:'Established dedicated AWS and Azure practice. Achieved SOC2 Type I compliance.' },
-  { year:'2024', t:'Music App Beta',                d:'Launched the free Music App in beta. Expanded product portfolio.' },
-  { year:'2025', t:'CodeXClear.com Platform',       d:'Unified platform with SSO across all applications and this public website.' },
+  { year:'2024', t:'Digital Products Expanded',       d:'Expanded the Plutonea portfolio with new digital services and products.' },
+  { year:'2025', t:'plutonea.com Platform',       d:'Unified platform with SSO across all applications and this public website.' },
 ]
 
 function Stat({ target, suffix, label }) {
@@ -34,7 +34,7 @@ export default function About() {
       <section className="page-hero">
         <div className="container" style={{ position:'relative', zIndex:2 }}>
           <div className="section-eyebrow reveal" style={{ display:'inline-block', marginBottom:'1rem' }}>Our Story</div>
-          <h1 className="page-hero__title reveal delay-1">About <span className="grad-text">CodeXClear</span></h1>
+          <h1 className="page-hero__title reveal delay-1">About <span className="grad-text">plutonea</span></h1>
           <p className="page-hero__sub reveal delay-2">Modern IT services built for businesses that value clarity, speed, and precision.</p>
           <ul className="breadcrumb reveal delay-3"><li><Link to="/">Home</Link></li><li>·</li><li>About</li></ul>
         </div>
@@ -48,7 +48,7 @@ export default function About() {
               <div className="section-eyebrow">Our Mission</div>
               <h2 className="section-title">Technology, <span className="grad-text">Made Clear</span></h2>
               <p style={{ color:'var(--text-secondary)', lineHeight:1.9, marginBottom:'1.5rem' }}>
-                CodeXClear was founded on the belief that great technology should be accessible, understandable, and practical. We combine deep engineering expertise with clear communication — so you always know exactly what we're building and why.
+                plutonea was founded on the belief that great technology should be accessible, understandable, and practical. We combine deep engineering expertise with clear communication — so you always know exactly what we're building and why.
               </p>
               <p style={{ color:'var(--text-secondary)', lineHeight:1.9, marginBottom:'2rem' }}>
                 Specialising in Angular and .NET Core, we deliver everything from single-page invoicing apps to enterprise-grade ERP platforms for clients across India, the UK, and the US.

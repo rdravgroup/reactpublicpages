@@ -4,47 +4,47 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
   <url>
-    <loc>https://codexclear.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en-in" href="https://codexclear.com/"/>
-    <xhtml:link rel="alternate" hreflang="en-in" href="https://d2digit.com/"/>
+    <loc>https://plutonea.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://plutonea.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://plutonea.com/"/>
     <lastmod>2025-04-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://codexclear.com/services</loc>
-    <xhtml:link rel="alternate" hreflang="en-in" href="https://d2digit.com/services"/>
+    <loc>https://plutonea.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://plutonea.com/services"/>
     <lastmod>2025-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://codexclear.com/products</loc>
-    <xhtml:link rel="alternate" hreflang="en-in" href="https://d2digit.com/products"/>
+    <loc>https://plutonea.com/products</loc>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://plutonea.com/products"/>
     <lastmod>2025-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://codexclear.com/about</loc>
+    <loc>https://plutonea.com/about</loc>
     <lastmod>2025-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://codexclear.com/blog</loc>
+    <loc>https://plutonea.com/blog</loc>
     <lastmod>2025-04-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codexclear.com/contact</loc>
+    <loc>https://plutonea.com/contact</loc>
     <lastmod>2025-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codexclear.com/privacy</loc>
+    <loc>https://plutonea.com/privacy</loc>
     <lastmod>2025-04-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

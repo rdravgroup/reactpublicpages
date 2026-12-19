@@ -31,7 +31,7 @@
   text-decoration: none; flex-shrink: 0;
   margin-right: auto; /* KEY: pushes all other items to the right */
 }
-.navbar__logo { height: 38px; width: auto; object-fit: contain; background: transparent; flex-shrink: 0; }
+.navbar__logo { height: 34px; width: auto; object-fit: contain; background: transparent; flex-shrink: 0; }
 .navbar__name { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
 .navbar__name .x {
   background: linear-gradient(135deg, #00aeef, #8a2be2);

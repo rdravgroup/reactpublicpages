@@ -100,7 +100,7 @@ export default function Contact() {
       <section className="page-hero">
         <div className="container" style={{ position:'relative', zIndex:2 }}>
           <div className="section-eyebrow reveal" style={{ display:'inline-block', marginBottom:'1rem' }}>Get In Touch</div>
-          <h1 className="page-hero__title reveal delay-1">Contact <span className="grad-text">CodeXClear</span></h1>
+          <h1 className="page-hero__title reveal delay-1">Contact <span className="grad-text">plutonea</span></h1>
           <p className="page-hero__sub reveal delay-2">Have a project in mind? Need IT consulting? We reply within 24 hours.</p>
           <ul className="breadcrumb reveal delay-3"><li><Link to="/">Home</Link></li><li>·</li><li>Contact</li></ul>
         </div>
@@ -113,6 +113,8 @@ export default function Contact() {
             <div className="card reveal text-center">
               <div style={{ fontSize:'2rem', marginBottom:'.75rem' }}>📞</div>
               <h5 className="card-title">Call / WhatsApp</h5>
+              <a href="tel:+918400087325" className="info-link" style={{ display:'block' }}>+91-8400087325</a>
+              <a href="https://wa.me/918400087325" className="info-link" target="_blank" rel="noreferrer" style={{ display:'block' }}>Message on WhatsApp</a>
               <p style={{ fontSize:'.78rem', color:'var(--text-muted)', marginTop:'.3rem' }}>Mon–Sat, 9am–7pm IST</p>
             </div>
             <div className="card reveal delay-1 text-center">
@@ -123,7 +125,7 @@ export default function Contact() {
             <div className="card reveal delay-2 text-center">
               <div style={{ fontSize:'2rem', marginBottom:'.75rem' }}>🏢</div>
               <h5 className="card-title">Address</h5>
-              <p style={{ fontSize:'.82rem', color:'var(--text-secondary)', lineHeight:1.75 }}>KH179 Anand Puram, STP Chauraha<br />Gomtinagar Extension<br />Lucknow – 226010, UP, India</p>
+              <p style={{ fontSize:'.82rem', color:'var(--text-secondary)', lineHeight:1.75 }}>KH179 Anand Puram, STP Chauraha<br />Gomtinagar Extension<br />Lucknow – 226028, UP, India</p>
             </div>
           </div>
         </div>
@@ -205,7 +207,7 @@ export default function Contact() {
                       <label htmlFor="agreed" style={{ fontSize:'.82rem', color:'var(--text-secondary)', cursor:'pointer' }}>
                         I agree to the{' '}
                         <a href="#" onClick={(e)=>{ e.preventDefault(); showPrivacy() }} style={{ color:'var(--accent-1)' }}>Privacy Policy</a>{' '}
-                        and consent to being contacted by CodeXClear.
+                        and consent to being contacted by plutonea.
                       </label>
                     </div>
                     {errors.agreed && <p style={{ fontSize:'.72rem', color:'#f44336', marginBottom:'1rem' }} role="alert">{errors.agreed}</p>}
@@ -240,13 +242,14 @@ export default function Contact() {
                 <div style={{ fontSize:'2rem', marginBottom:'.75rem' }}>📞</div>
                 <h5 style={{ fontWeight:700, marginBottom:'.4rem', color:'var(--text-primary)' }}>Need faster help?</h5>
                 <p style={{ fontSize:'.85rem', color:'var(--text-secondary)', marginBottom:'1rem' }}>Call or WhatsApp us directly</p>
-                <a href="mailto:rdravgroup@gmail.com" className="btn btn-outline btn-sm" style={{ width:'100%', justifyContent:'center', display:'flex' }}>✉️ rdravgroup@gmail.com</a>
+                <a href="tel:+918400087325" className="btn btn-outline btn-sm" style={{ width:'100%', justifyContent:'center', display:'flex' }}>📞 +91-8400087325</a>
+                <a href="https://wa.me/918400087325" target="_blank" rel="noreferrer" className="btn btn-grad btn-sm" style={{ width:'100%', justifyContent:'center', display:'flex', marginTop:'.5rem' }}>💬 WhatsApp us</a>
               </div>
 
               <div className="card">
                 <h5 style={{ fontSize:'.9rem', fontWeight:700, marginBottom:'.75rem', color:'var(--text-primary)' }}>📍 Our Location</h5>
                 <p style={{ fontSize:'.82rem', color:'var(--text-secondary)', lineHeight:1.85, marginBottom:'1rem' }}>
-                  KH179 Anand Puram, STP Chauraha<br />Gomtinagar Extension<br />Lucknow – 226010, UP, India
+                  KH179 Anand Puram, STP Chauraha<br />Gomtinagar Extension<br />Lucknow – 226028, UP, India
                 </p>
                 <div className="map-placeholder">
                   <div className="map-dot" />

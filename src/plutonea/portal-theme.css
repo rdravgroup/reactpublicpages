@@ -1,0 +1,32 @@
+.plutonea-portal {
+  --ink: var(--text-primary);
+  --heading: var(--text-primary);
+  --muted: var(--text-secondary);
+  --green: var(--accent-1);
+  --green-dark: var(--accent-2);
+  --lime: color-mix(in srgb, var(--accent-1) 18%, var(--bg-surface));
+  --accent-strong: var(--accent-1);
+  --paper: var(--bg-base);
+  --line: var(--border);
+  --white: var(--bg-card);
+  --surface: var(--bg-surface);
+  --surface-soft: var(--bg-glass);
+  --accent-soft: var(--bg-glass);
+  --accent-border: var(--border);
+  --shadow-tint: 0, 0, 0;
+  --serif: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+  font-family: inherit;
+  min-height: 100vh;
+}
+
+.plutonea-portal button,
+.plutonea-portal input,
+.plutonea-portal select,
+.plutonea-portal textarea {
+  font-family: inherit;
+}
+
+/* Shared Sora typography from the marketing site, including controls. */
+.plutonea-portal,
+.plutonea-portal * { font-family: inherit !important; }

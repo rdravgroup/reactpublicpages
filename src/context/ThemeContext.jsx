@@ -12,7 +12,7 @@ const ThemeContext = createContext(null)
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(
-    () => localStorage.getItem(THEME_KEY) || 'default'
+    () => localStorage.getItem(THEME_KEY) || 'arctic'
   )
 
   useEffect(() => {

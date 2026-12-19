@@ -1,5 +1,5 @@
 /**
- * visitorApi.js — Visitor counter for CodeXClear
+ * visitorApi.js — Visitor counter for plutonea
  *
  * Architecture:
  *   PRIMARY:  POST /api/visitors/ping  → records visit, returns live stats

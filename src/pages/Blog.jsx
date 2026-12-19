@@ -9,7 +9,6 @@ const CATS = ['all','engineering','product','devops','company']
 
 const POSTS = [
   { id:1, cat:'engineering', icon:'🔐', bg:'linear-gradient(135deg,#0e1b2a,#0b2aaa)', title:'Theme Systems in Angular: localStorage + CSS Variables Done Right',       excerpt:'Persistent multi-theme support without heavy libraries — just CSS custom properties and 20 lines of JS.', author:'Dinesh Kumar', init:'DK', date:'Mar 25 2025', read:'6 min' },
-  { id:2, cat:'product',     icon:'🎵', bg:'linear-gradient(135deg,#8a2be2,#ff6b6b)', title:'Introducing Music App — Free Streaming for Everyone',                      excerpt:'Why we built a free music PWA and how it shares authentication with our Invoice Manager using one .NET Core identity service.', author:'Aishwarya Singh', init:'AS', date:'Mar 15 2025', read:'5 min' },
   { id:3, cat:'devops',      icon:'☁️', bg:'linear-gradient(135deg,#00aeef,#00d4a8)', title:'Zero-Downtime Deployments on Azure with GitHub Actions',                    excerpt:'Blue-green deployment, health check gates, and instant rollback — the exact CI/CD pipeline we use in production.', author:'Rahul Verma', init:'RV', date:'Mar 5 2025',  read:'8 min' },
   { id:4, cat:'product',     icon:'💍', bg:'linear-gradient(135deg,#e91e8c,#ff6b9d)', title:"Announcing CX Shadi Portal — India's Next Matrimonial Platform",            excerpt:'Our vision for a modern, privacy-first matrimonial portal with AI matchmaking — built in Lucknow for India.', author:'Priya Sharma', init:'PS', date:'Feb 22 2025', read:'4 min' },
   { id:5, cat:'devops',      icon:'🛡️', bg:'linear-gradient(135deg,#0b2aaa,#8a2be2)', title:'SOC2 Compliance at Startup Speed: What We Learned',                        excerpt:'Tools, processes, and mindset shifts for achieving SOC2 Type I without a dedicated security team.', author:'Dinesh Kumar', init:'DK', date:'Feb 10 2025', read:'9 min' },
@@ -48,7 +47,7 @@ export default function Blog() {
       <section className="page-hero">
         <div className="container" style={{ position:'relative', zIndex:2 }}>
           <div className="section-eyebrow reveal" style={{ display:'inline-block', marginBottom:'1rem' }}>Insights &amp; Updates</div>
-          <h1 className="page-hero__title reveal delay-1">CodeXClear <span className="grad-text">Blog</span></h1>
+          <h1 className="page-hero__title reveal delay-1">plutonea <span className="grad-text">Blog</span></h1>
           <p className="page-hero__sub reveal delay-2">Engineering deep dives, product updates, and company news from Lucknow.</p>
           <ul className="breadcrumb reveal delay-3"><li><Link to="/">Home</Link></li><li>·</li><li>Blog</li></ul>
         </div>

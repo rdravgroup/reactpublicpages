@@ -1,5 +1,5 @@
 /* ============================================================
-   CodeXClear — Global Design System
+   plutonea — Global Design System
    Material Design 3 tokens + Bootstrap 5 integration
    Themes: default (Deep Navy) | aurora | arctic (Light)
    ============================================================ */
@@ -431,7 +431,7 @@ button { cursor: pointer; font-family: inherit; }
 
 /* ── PAGE HERO ── */
 .page-hero {
-  padding: 130px 0 70px; text-align: center; position: relative; overflow: hidden;
+  padding: 100px 0 56px; text-align: center; position: relative; overflow: hidden;
   background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(0,174,239,.10) 0%, transparent 70%), var(--bg-base);
 }
 [data-theme='arctic'] .page-hero {
@@ -610,4 +610,26 @@ button { cursor: pointer; font-family: inherit; }
 .row { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
 @media (max-width: 576px) {
   .row { --bs-gutter-x: 1rem; --bs-gutter-y: 1rem; }
+}
+
+/* Mobile layout guardrails shared by every route */
+html, body, #root { min-width: 320px; width: 100%; }
+body { overflow-x: clip; }
+#root, main, section, article, .container, .container-sm { min-width: 0; }
+img, video, iframe, table, pre { max-width: 100%; }
+pre, code { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .page-hero { padding: 76px 0 38px; }
+  .page-hero__title { font-size: clamp(1.7rem, 8vw, 2.6rem); overflow-wrap: anywhere; }
+  .section-title { font-size: clamp(1.5rem, 7vw, 2.25rem); }
+  .section, .section-sm { padding-top: 44px; padding-bottom: 44px; }
+  .container, .container-sm { padding-right: 1rem; padding-left: 1rem; }
+  .btn, button, input, select, textarea { min-height: 44px; }
+  input, select, textarea { max-width: 100%; font-size: 16px; }
+  .row { margin-left: 0; margin-right: 0; }
+}
+@media (max-width: 480px) {
+  .page-hero { padding-top: 68px; padding-bottom: 30px; }
+  .breadcrumb { flex-wrap: wrap; }
+  .container, .container-sm { padding-right: .875rem; padding-left: .875rem; }
 }

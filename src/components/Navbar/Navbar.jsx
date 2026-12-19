@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext.jsx'
-import logoIcon from '../../assets/logo.png'
+import logoColor from '../../assets/plutonea-horizontal-color.svg'
+import logoReverse from '../../assets/plutonea-horizontal-reverse.svg'
 import './Navbar.css'
 
-const LOGIN_URL    = import.meta.env.VITE_LOGIN_URL        || 'https://login.codexclear.com/login'
-const REGISTER_URL = import.meta.env.VITE_REGISTER_URL     || 'https://login.codexclear.com/register'
-const INVOICE_URL  = import.meta.env.VITE_INVOICE_APP_URL  || 'https://login.codexclear.com/login?app=invoice'
-const MUSIC_URL    = import.meta.env.VITE_MUSIC_APP_URL    || 'https://login.codexclear.com/login?app=music'
+const INVOICE_URL = 'https://billing.plutonea.com/login?returnUrl=%2F'
+const NEXT_DEAL_URL = '/classifieds'
+const HOME_SERVICES_URL = '/home-services'
 
 const THEMES = [
   { key: 'default', label: 'Deep Navy',     swatch: 'swatch--navy'   },
@@ -59,9 +59,8 @@ export default function Navbar() {
         <div className="navbar__inner">
 
           {/* ── BRAND (margin-right:auto pushes everything else right) ── */}
-          <Link to="/" className="navbar__brand" aria-label="CodeXClear home">
-            <img src={logoIcon} alt="CodeXClear" className="navbar__logo" />
-            <span className="navbar__name">Code<span className="x">X</span>Clear</span>
+          <Link to="/" className="navbar__brand" aria-label="plutonea home">
+            <img src={theme === 'arctic' ? logoColor : logoReverse} alt="Plutonea" className="navbar__logo" />
           </Link>
 
           {/* ── DESKTOP MENU ── */}
@@ -107,10 +106,14 @@ export default function Navbar() {
                   <span className="dd-icon">🧾</span>
                   <span><span className="dd-label">Invoice Manager</span><span className="dd-desc">Live · Angular + .NET</span></span>
                 </a>
-                <a href={MUSIC_URL} target="_self" rel="noopener noreferrer">
-                  <span className="dd-icon">🎵</span>
-                  <span><span className="dd-label">Music App</span><span className="dd-desc">Free · Beta</span></span>
-                </a>
+                <Link to={NEXT_DEAL_URL}>
+                  <span className="dd-icon">🏷️</span>
+                  <span><span className="dd-label">Next Deal</span><span className="dd-desc">Buy and sell marketplace</span></span>
+                </Link>
+                <Link to={HOME_SERVICES_URL}>
+                  <span className="dd-icon">🏠</span>
+                  <span><span className="dd-label">Home Services</span><span className="dd-desc">Find local professionals</span></span>
+                </Link>
                 <hr className="dd-divider" />
                 {[['💍','Shadi Portal','/products#shadi'],['🚗','CX Ride','/products#ride'],
                   ['🏷️','CX Classifieds','/products#olex'],['🏠','CX Housing','/products#housing'],
@@ -161,25 +164,11 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-            <a href={LOGIN_URL} target="_self" rel="noopener noreferrer" className="nav-btn-ghost">Sign In</a>
-            <a href={REGISTER_URL} target="_self" rel="noopener noreferrer" className="nav-btn-fill">Get Started</a>
           </div>
 
-          {/* ── MOBILE RIGHT CLUSTER ──
-              Sign In button is always visible on mobile (top-right, next to hamburger).
-              This gives users instant access without opening the drawer.
-          ── */}
           <div className="navbar__mobile-right">
-            <a
-              href={LOGIN_URL}
-              target="_self" rel="noopener noreferrer"
-              className="mob-signin-btn"
-              aria-label="Sign in to CodeXClear"
-            >
-              Sign In
-            </a>
             <button
-              className={`hamburger${mobileOpen ? ' open' : ''}`}
+              className={'hamburger' + (mobileOpen ? ' open' : '')}
               onClick={toggleMobile}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
@@ -212,7 +201,8 @@ export default function Navbar() {
           ]},
           { key:'products', label:'Products', links:[
             [INVOICE_URL,'🧾','Invoice Manager',true],
-            [MUSIC_URL,'🎵','Music App',true],
+            [NEXT_DEAL_URL,'🏷️','Next Deal'],
+            [HOME_SERVICES_URL,'🏠','Home Services'],
             ['/products#shadi','💍','Shadi Portal'],
             ['/products#ride','🚗','CX Ride'],
             ['/products','📦','All Products'],
@@ -268,17 +258,6 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Auth CTAs in drawer */}
-        <div className="mob-actions">
-          <a href={LOGIN_URL} target="_self" rel="noopener noreferrer"
-            className="nav-btn-ghost" onClick={() => setMobileOpen(false)}>
-            Sign In
-          </a>
-          <a href={REGISTER_URL} target="_self" rel="noopener noreferrer"
-            className="nav-btn-fill" onClick={() => setMobileOpen(false)}>
-            Register Free
-          </a>
-        </div>
       </div>
 
       {/* Backdrop */}

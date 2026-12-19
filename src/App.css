@@ -1,7 +1,7 @@
 /* App shell */
 .app-main {
   min-height: 100vh;
-  padding-top: 68px; /* navbar height */
+  padding-top: 64px; /* matches fixed navbar height */
   background: var(--bg-base);
   color: var(--text-primary);
 }

@@ -5,9 +5,9 @@ import { useCounter } from '../hooks/useCounter.js'
 import './Home.css'
 import { useSEO, SEO_PAGES } from '../hooks/useSEO.js'
 
-const INVOICE_URL  = import.meta.env.VITE_INVOICE_APP_URL || 'https://login.codexclear.com/login?app=invoice'
-const MUSIC_URL    = import.meta.env.VITE_MUSIC_APP_URL   || 'https://login.codexclear.com/login?app=music'
-const REGISTER_URL = import.meta.env.VITE_REGISTER_URL    || 'https://login.codexclear.com/register'
+const INVOICE_URL = 'https://billing.plutonea.com/login?returnUrl=%2F'
+const NEXT_DEAL_URL = '/classifieds'
+const HOME_SERVICES_URL = '/home-services'
 
 const SERVICES = [
   { icon:'💼', title:'IT Consulting',      desc:'Strategic technology roadmapping, architecture design, and digital transformation advisory.' },
@@ -20,7 +20,7 @@ const SERVICES = [
 
 const TESTIMONIALS = [
   { initials:'RM', name:'Rahul Mehta',   role:'CFO, NovaSoft Ltd',   stars:5, text:'The Invoice Manager transformed our billing. What took hours now takes minutes. The Angular UI is exceptionally polished.' },
-  { initials:'SK', name:'Sneha Kapoor', role:'CTO, AetherERP',      stars:5, text:'CodeXClear rebuilt our infrastructure on Azure. Zero downtime migration and our platform now handles 10× the traffic.' },
+  { initials:'SK', name:'Sneha Kapoor', role:'CTO, AetherERP',      stars:5, text:'plutonea rebuilt our infrastructure on Azure. Zero downtime migration and our platform now handles 10× the traffic.' },
   { initials:'AK', name:'Anand Kumar',  role:'Director, PrismHR',   stars:5, text:'Their ERP consulting team understood our requirements immediately. Delivery was ahead of schedule and under budget.' },
 ]
 
@@ -50,16 +50,14 @@ export default function Home() {
             <div className="hero__content">
               <div className="hero__eyebrow reveal">
                 <span className="hero__dot" />
-                IT &amp; Technology Services
+                A Plutonea business platform
               </div>
               <h1 className="hero__h1 reveal delay-1">
-                Code <span className="grad-text">Smarter.</span><br />
-                Build <span className="grad-text">Faster.</span><br />
-                Scale <span className="grad-text">Clearer.</span>
+                One brand.<br />
+                Many ways to <span className="grad-text">get things done.</span>
               </h1>
               <p className="hero__sub reveal delay-2">
-                CodeXClear delivers end-to-end technology solutions — from custom software and ERP
-                to cloud, security, and ready-to-use applications built on Angular + .NET Core.
+                Explore Plutonea businesses in one place: billing software for businesses, a marketplace to buy and sell, and convenient home services. More businesses are coming.
               </p>
               <div className="hero__cta reveal delay-3">
                 <Link to="/services" className="btn btn-grad btn-lg">Explore Services</Link>
@@ -83,22 +81,27 @@ export default function Home() {
                     <div className="hero__app-name">Invoice App</div>
                     <div className="hero__app-sub">Live · Angular + .NET</div>
                   </a>
-                  <a href={MUSIC_URL} className="hero__app-tile">
-                    <div className="hero__app-icon">🎵</div>
-                    <div className="hero__app-name">Music App</div>
-                    <div className="hero__app-sub">Free · Beta</div>
-                  </a>
+                  <Link to={NEXT_DEAL_URL} className="hero__app-tile">
+                    <div className="hero__app-icon">🏷️</div>
+                    <div className="hero__app-name">Next Deal</div>
+                    <div className="hero__app-sub">Buy · Sell · Discover</div>
+                  </Link>
+                  <Link to={HOME_SERVICES_URL} className="hero__app-tile">
+                    <div className="hero__app-icon">🏠</div>
+                    <div className="hero__app-name">Home Services</div>
+                    <div className="hero__app-sub">Find help near you</div>
+                  </Link>
                 </div>
                 <div className="code-snippet">
                   <div className="code-dots">
                     <span style={{ background: '#ff5f57' }} /><span style={{ background: '#febc2e' }} /><span style={{ background: '#28c840' }} />
                   </div>
-                  <div><span className="kw">const</span> c = <span className="kw">new</span> <span className="fn">CodeXClear</span>()</div>
+                  <div><span className="kw">const</span> c = <span className="kw">new</span> <span className="fn">plutonea</span>()</div>
                   <div>c.<span className="fn">build</span>({'{'} stack: <span className="str">"Angular+.NET"</span> {'}'})</div>
                   <div>c.<span className="fn">deploy</span>(<span className="str">"production"</span>) <span className="cm">// 🚀</span></div>
                 </div>
                 <div className="hero__badge hero__badge--top float-2">
-                  <span style={{ color: '#4caf50' }}>●</span> System Online
+                  <span style={{ color: '#4caf50' }}>●</span> Plutonea Services Online
                 </div>
                 <div className="hero__badge hero__badge--bottom float-1">
                   🔒 SOC2 Compliant
@@ -162,14 +165,13 @@ export default function Home() {
           <div className="text-center reveal" style={{ marginBottom: '3rem' }}>
             <div className="section-eyebrow">Our Apps</div>
             <h2 className="section-title">Powerful <span className="grad-text">Products</span></h2>
-            <p className="section-sub mx-auto">One login. Multiple powerful applications. All built on Angular + .NET Core.</p>
+            <p className="section-sub mx-auto">Discover Plutonea businesses: billing, local deals, and home services.</p>
           </div>
           <div className="grid-4">
             {[
               { icon:'🧾', cls:'invoice', name:'Invoice Manager', badge:'Live', bcls:'status-badge--live', link:INVOICE_URL, ext:true,  desc:'Full billing system with admin panel.' },
-              { icon:'🎵', cls:'music',   name:'Music App',       badge:'Beta', bcls:'status-badge--beta', link:MUSIC_URL,   ext:true,  desc:'Free music streaming — no ads.' },
-              { icon:'💍', cls:'shadi',   name:'Shadi Portal',    badge:'Soon', bcls:'status-badge--soon', link:'/products', ext:false, desc:'Matrimonial portal for India.' },
-              { icon:'🚗', cls:'ride',    name:'CX Ride',         badge:'Soon', bcls:'status-badge--soon', link:'/products', ext:false, desc:'On-demand ride booking app.' },
+              { icon:'🏷️', cls:'olex', name:'Next Deal', badge:'Online', bcls:'status-badge--live', link:NEXT_DEAL_URL, ext:false, desc:'Buy and sell locally in one convenient marketplace.' },
+              { icon:'🏠', cls:'housing', name:'Home Services', badge:'Online', bcls:'status-badge--live', link:HOME_SERVICES_URL, ext:false, desc:'Find trusted home services and professionals.' },
             ].map(p => (
               <div key={p.name} className="app-card reveal">
                 <div className="app-card__header">

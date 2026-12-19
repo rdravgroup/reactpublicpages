@@ -11,7 +11,7 @@ export default function Privacy() {
             <div className="section-eyebrow">Privacy</div>
             <h1 style={{ marginBottom: '.5rem' }}>Privacy Policy</h1>
             <p style={{ color:'var(--text-secondary)', marginBottom:'1.25rem' }}>
-              CodeXClear ("we", "us", "our") is committed to protecting your privacy. This policy
+              plutonea ("we", "us", "our") is committed to protecting your privacy. This policy
               explains how we collect, use, disclose, and safeguard your personal information when you
               use our website or contact us.
             </p>
@@ -43,7 +43,7 @@ export default function Privacy() {
             <h3>Your rights</h3>
             <p style={{ color:'var(--text-secondary)' }}>
               You may request access, correction, or deletion of your personal data. Contact us at
-              <a href="mailto:privacy@codexclear.com" style={{ color:'var(--accent-1)' }}> privacy@codexclear.com</a>.
+              <a href="mailto:privacy@plutonea.com" style={{ color:'var(--accent-1)' }}> privacy@plutonea.com</a>.
             </p>
 
             <h3>Cookies</h3>
@@ -64,7 +64,7 @@ export default function Privacy() {
 
             <div style={{ marginTop:'1rem', borderTop:'1px solid var(--border-mid)', paddingTop:'1rem' }}>
               <p style={{ fontSize:'.9rem', color:'var(--text-muted)' }}>Last updated: April 17, 2026</p>
-              <p style={{ fontSize:'.9rem' }}>Questions? See our <Link to="/contact" style={{ color:'var(--accent-1)' }}>Contact page</Link> or email <a href="mailto:privacy@codexclear.com" style={{ color:'var(--accent-1)' }}>privacy@codexclear.com</a>.</p>
+              <p style={{ fontSize:'.9rem' }}>Questions? See our <Link to="/contact" style={{ color:'var(--accent-1)' }}>Contact page</Link> or email <a href="mailto:privacy@plutonea.com" style={{ color:'var(--accent-1)' }}>privacy@plutonea.com</a>.</p>
             </div>
           </div>
         </div>

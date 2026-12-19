@@ -2,12 +2,15 @@ import React, { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { subscribeNewsletter } from '../../utils/contactApi.js'
 import { usePrivacyModal } from '../../context/PrivacyModalContext.jsx'
-import logoFull from '../../assets/logo-full.png'
+import logoFullColor from '../../assets/plutonea-horizontal-color.svg'
+import logoFullReverse from '../../assets/plutonea-horizontal-reverse.svg'
+import { useTheme } from '../../context/ThemeContext.jsx'
 import './Footer.css'
 import VisitorCounter from './VisitorCounter.jsx'
 
-const INVOICE_URL = import.meta.env.VITE_INVOICE_APP_URL || 'https://login.codexclear.com/login?app=invoice'
-const MUSIC_URL   = import.meta.env.VITE_MUSIC_APP_URL   || 'https://login.codexclear.com/login?app=music'
+const INVOICE_URL = 'https://billing.plutonea.com/login?returnUrl=%2F'
+const NEXT_DEAL_URL = '/classifieds'
+const HOME_SERVICES_URL = '/home-services'
 
 const SOCIALS = [
   { icon: '𝕏',  label: 'Twitter / X' },
@@ -44,6 +47,7 @@ export default function Footer() {
   }
 
   const { showPrivacy } = usePrivacyModal()
+  const { theme } = useTheme()
 
   return (
     <footer className="footer">
@@ -52,12 +56,14 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <Link to="/" aria-label="CodeXClear home">
-              <img src={logoFull} alt="CodeXClear" className="footer__logo" />
+            <Link to="/" aria-label="plutonea home">
+              <img src={theme === 'arctic' ? logoFullColor : logoFullReverse} alt="Plutonea" className="footer__logo" />
             </Link>
             <p className="footer__tagline">
               Modern IT services and digital products — delivered with clarity from Lucknow, UP, India.<br />
               <a href="mailto:rdravgroup@gmail.com">rdravgroup@gmail.com</a>
+              <br /><a href="tel:+918400087325">+91-8400087325</a>
+              <br /><a href="https://wa.me/918400087325" target="_blank" rel="noreferrer">WhatsApp us</a>
             </p>
             <div className="footer__socials">
               {SOCIALS.map(s => (
@@ -83,9 +89,8 @@ export default function Footer() {
             <h6 className="footer__heading">Products</h6>
             <ul className="footer__links">
               <li><a href={INVOICE_URL}>Invoice Manager</a></li>
-              <li><a href={MUSIC_URL}>Music App</a></li>
-              <li><NavLink to="/products#shadi">Shadi Portal</NavLink></li>
-              <li><NavLink to="/products#ride">CX Ride</NavLink></li>
+              <li><Link to={NEXT_DEAL_URL}>Next Deal</Link></li>
+              <li><Link to={HOME_SERVICES_URL}>Home Services</Link></li>
               <li><NavLink to="/products">All Products</NavLink></li>
             </ul>
           </div>
@@ -96,7 +101,7 @@ export default function Footer() {
             <address className="footer__address">
               KH179 Anand Puram, STP Chauraha<br />
               Gomtinagar Extension<br />
-              Lucknow – 226010, UP, India<br />
+              Lucknow – 226028, UP, India<br />
               <a href="mailto:rdravgroup@gmail.com">rdravgroup@gmail.com</a>
             </address>
 
@@ -136,7 +141,7 @@ export default function Footer() {
             <VisitorCounter />
           </div>
           <div className="footer__bottom-bar">
-          <p className="footer__copy">© 2025 CodeXClear.com · All rights reserved. · Lucknow, UP, India</p>
+          <p className="footer__copy">© 2025 plutonea.com · All rights reserved. · Lucknow, UP, India</p>
           <div className="footer__legal">
             <a href="#" onClick={(e)=>{ e.preventDefault(); showPrivacy() }}>Privacy Policy</a>
             <Link to="#">Terms of Service</Link>

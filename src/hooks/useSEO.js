@@ -7,22 +7,22 @@
  */
 
 const SITE = {
-  name:        'CodeXClear',
-  url:         'https://codexclear.com',
-  altUrl:      'https://d2digit.com',         // future domain
-  logo:        'https://codexclear.com/logo.png',
-  email:       'info@codexclear.com',
+  name:        'plutonea',
+  url:         'https://plutonea.com',
+  altUrl:      'https://plutonea.com',         // future domain
+  logo:        'https://plutonea.com/icon-512.png',
+  email:       'info@plutonea.com',
   address: {
     street:    'KH179 Anand Puram, STP Chauraha, Gomtinagar Extension',
     city:      'Lucknow',
     state:     'Uttar Pradesh',
-    pin:       '226010',
+    pin:       '226028',
     country:   'IN',
   },
   social: {
-    twitter:   'https://twitter.com/codexclear',
-    linkedin:  'https://linkedin.com/company/codexclear',
-    github:    'https://github.com/codexclear',
+    twitter:   'https://twitter.com/plutonea',
+    linkedin:  'https://linkedin.com/company/plutonea',
+    github:    'https://github.com/plutonea',
   },
 }
 
@@ -65,11 +65,11 @@ export function useSEO({
   description,
   path = '/',
   keywords = '',
-  ogImage = '/og-image.png',
+  ogImage = '/og-image-1200x630.png',
   schemaType = 'WebPage',
   extraSchema = {},
 }) {
-  const fullTitle = `${title} | CodeXClear — IT Services Lucknow`
+  const fullTitle = `${title} | plutonea — IT Services Lucknow`
   const canonical = `${SITE.url}${path}`
 
   // Update <title>
@@ -79,7 +79,7 @@ export function useSEO({
   setMeta('description', description)
   setMeta('keywords', keywords)
   setMeta('robots', 'index, follow, max-snippet:-1, max-image-preview:large')
-  setMeta('author', 'CodeXClear, Lucknow, India')
+  setMeta('author', 'plutonea, Lucknow, India')
   setMeta('geo.region', 'IN-UP')
   setMeta('geo.placename', 'Lucknow')
   setMeta('geo.position', '26.8467;80.9462')
@@ -89,7 +89,7 @@ export function useSEO({
 
   // Canonical
   setLink('canonical', canonical)
-  setLink('alternate', `${SITE.altUrl}${path}`)   // d2digit.com alternate
+  setLink('alternate', `${SITE.altUrl}${path}`)   // plutonea.com alternate
 
   // Open Graph
   setMeta('og:type',        'website',    true)
@@ -104,8 +104,8 @@ export function useSEO({
 
   // Twitter Card
   setMeta('twitter:card',        'summary_large_image')
-  setMeta('twitter:site',        '@codexclear')
-  setMeta('twitter:creator',     '@codexclear')
+  setMeta('twitter:site',        '@plutonea')
+  setMeta('twitter:creator',     '@plutonea')
   setMeta('twitter:title',       fullTitle)
   setMeta('twitter:description', description)
   setMeta('twitter:image',       `${SITE.url}${ogImage}`)
@@ -114,7 +114,7 @@ export function useSEO({
   const orgSchema = {
     '@type': 'Organization',
     '@id':   `${SITE.url}/#organization`,
-    name:    'CodeXClear',
+    name:    'plutonea',
     url:     SITE.url,
     logo:    SITE.logo,
     sameAs:  [SITE.altUrl, SITE.social.twitter, SITE.social.linkedin, SITE.social.github],
@@ -154,7 +154,7 @@ export function useSEO({
         '@type': 'WebSite',
         '@id':   `${SITE.url}/#website`,
         url:     SITE.url,
-        name:    'CodeXClear',
+        name:    'plutonea',
         publisher: { '@id': `${SITE.url}/#organization` },
         potentialAction: {
           '@type':       'SearchAction',
@@ -171,12 +171,12 @@ export function useSEO({
 // Pre-built SEO configs for every page
 export const SEO_PAGES = {
   home: {
-    title:       'IT Services, Invoice App & Software Solutions',
-    description: 'CodeXClear offers expert IT consulting, custom software development with Angular & .NET Core, ERP systems, invoice billing software, cloud & DevOps, and digital products from Lucknow, India. Also available at d2digit.com.',
+    title:       'Plutonea — Invoice App, Next Deal & Home Services',
+    description: 'Plutonea brings businesses and services together: Invoice App for billing, Next Deal for buying and selling, and Home Services for finding local professionals.',
     path:        '/',
     keywords:    [
       // Brand
-      'CodeXClear','codexclear.com','d2digit','d2digit.com',
+      'plutonea','plutonea.com','Plutonea','plutonea.com',
       // IT services — core
       'IT services Lucknow','IT company Lucknow','IT solutions India',
       'software development company Lucknow','web development Lucknow',
@@ -200,7 +200,7 @@ export const SEO_PAGES = {
 
   services: {
     title:       'IT Consulting, Software Engineering & Cloud Services',
-    description: 'Expert IT consulting, Angular & .NET Core software engineering, ERP development, cloud & DevOps on AWS/Azure, cybersecurity, and managed support — delivered by CodeXClear from Lucknow, India.',
+    description: 'Expert IT consulting, Angular & .NET Core software engineering, ERP development, cloud & DevOps on AWS/Azure, cybersecurity, and managed support — delivered by plutonea from Lucknow, India.',
     path:        '/services',
     keywords:    [
       'IT consulting Lucknow','software engineering India','cloud services India',
@@ -214,50 +214,49 @@ export const SEO_PAGES = {
   },
 
   products: {
-    title:       'Invoice Manager, Music App & Digital Products',
-    description: 'CodeXClear products: Invoice Manager — free GST billing & invoice software built on Angular + .NET Core. Music App — free streaming. Plus Shadi Portal, CX Ride, CX Classifieds, CX Housing coming soon.',
+    title:       'Invoice App, Next Deal & Home Services',
+    description: 'Explore Plutonea businesses: Invoice App for billing, Next Deal for local buying and selling, and Home Services for finding local professionals.',
     path:        '/products',
     keywords:    [
       'invoice manager app India','free invoice software','GST invoice app',
       'billing management system','online invoicing tool India',
       'invoice software for small business','simple invoice maker',
-      'free music app India','streaming app India',
-      'matrimonial portal India','ride hailing app India',
-      'classifieds website India','property listing app India',
-      'digital products India','SaaS products India','CodeXClear apps',
+      'Next Deal marketplace India','buy and sell marketplace India',
+      'home services India','local home service professionals',
+      'digital products India','SaaS products India','plutonea apps',
     ].join(', '),
     schemaType:  'SoftwareApplication',
   },
 
   about: {
-    title:       'About CodeXClear — IT Company in Lucknow, India',
-    description: 'CodeXClear is a Lucknow-based IT services company specialising in Angular, .NET Core, ERP, cloud, and billing software. 6+ years, 200+ projects, 50+ clients. Also known as d2digit.com.',
+    title:       'About plutonea — IT Company in Lucknow, India',
+    description: 'plutonea is a Lucknow-based IT services company specialising in Angular, .NET Core, ERP, cloud, and billing software. 6+ years, 200+ projects, 50+ clients. Also known as plutonea.com.',
     path:        '/about',
     keywords:    [
-      'about CodeXClear','IT company Lucknow India','software company Lucknow',
+      'about plutonea','IT company Lucknow India','software company Lucknow',
       'IT firm Gomtinagar Lucknow','technology startup Lucknow UP',
-      'd2digit','d2digit IT company','Angular .NET Core company India',
+      'Plutonea','Plutonea IT company','Angular .NET Core company India',
     ].join(', '),
   },
 
   blog: {
     title:       'Tech Blog — Angular, .NET Core, Billing & IT Insights',
-    description: 'CodeXClear blog: tutorials on Angular 17, .NET Core 8, invoice software development, ERP, cloud architecture, and IT consulting. Expert guides from Lucknow, India.',
+    description: 'plutonea blog: tutorials on Angular 17, .NET Core 8, invoice software development, ERP, cloud architecture, and IT consulting. Expert guides from Lucknow, India.',
     path:        '/blog',
     keywords:    [
       'Angular tutorial India','.NET Core tutorial','billing software development',
       'ERP development guide','cloud architecture India','IT blog India',
-      'invoice app development','CodeXClear blog','software engineering blog India',
+      'invoice app development','plutonea blog','software engineering blog India',
     ].join(', '),
     schemaType:  'Blog',
   },
 
   contact: {
-    title:       'Contact CodeXClear — IT Services & Free Consultation',
-    description: 'Contact CodeXClear for IT consulting, software development, invoice billing systems, ERP solutions, or website creation in Lucknow, India. Free consultation.',
+    title:       'Contact plutonea — IT Services & Free Consultation',
+    description: 'Contact plutonea for IT consulting, software development, invoice billing systems, ERP solutions, or website creation in Lucknow, India. Free consultation.',
     path:        '/contact',
     keywords:    [
-      'contact CodeXClear','IT company contact Lucknow',
+      'contact plutonea','IT company contact Lucknow',
       'hire software developer Lucknow','free IT consultation India',
       'invoice software inquiry','ERP software quote India',
       'website development quote Lucknow',
@@ -266,9 +265,9 @@ export const SEO_PAGES = {
     extraSchema: {
       mainEntity: {
       '@type':     'LocalBusiness',
-      name:        'CodeXClear',
-      image:       'https://codexclear.com/logo.png',
-      email:       'info@codexclear.com',
+      name:        'plutonea',
+      image:       'https://plutonea.com/icon-512.png',
+      email:       'info@plutonea.com',
       priceRange:  '₹₹',
       openingHours:'Mo-Sa 09:00-19:00',
       address: {
@@ -276,7 +275,7 @@ export const SEO_PAGES = {
           streetAddress:   'KH179 Anand Puram, STP Chauraha, Gomtinagar Extension',
           addressLocality: 'Lucknow',
           addressRegion:   'Uttar Pradesh',
-          postalCode:      '226010',
+          postalCode:      '226028',
           addressCountry:  'IN',
         },
         geo: {
@@ -284,7 +283,7 @@ export const SEO_PAGES = {
           latitude:   26.8467,
           longitude:  80.9462,
         },
-        sameAs: ['https://d2digit.com'],
+        sameAs: ['https://plutonea.com'],
       },
     },
   },
