@@ -13,6 +13,7 @@ const LIVE = [
   { icon:'🧾', cls:'invoice', name:'Invoice Manager', badge:'Live Now', bcls:'status-badge--live', href:INVOICE_URL, tags:['Angular 17','.NET Core 8','Admin Panel','PDF Export','Reports'], desc:'Full-featured invoicing and billing system. Create customers, products, invoices, and purchase orders — with a polished admin panel and .NET Core API.', cta:'Sign In to Invoice App', cta2:'Create Account', cta2href:REGISTER_URL },
   { icon:'🏷️', cls:'olex', name:'Next Deal', badge:'Online', bcls:'status-badge--live', href:NEXT_DEAL_URL, tags:['Buy & Sell','Local Marketplace','Cars & More'], desc:'Browse local listings and connect with buyers and sellers on Plutonea Next Deal.', cta:'Explore Next Deal' },
   { icon:'🏠', cls:'housing', name:'Home Services', badge:'Online', bcls:'status-badge--live', href:HOME_SERVICES_URL, tags:['Local Professionals','Home Services','Bookings'], desc:'Discover home services and connect with professionals through Plutonea Home Services.', cta:'Explore Home Services' },
+  { icon:'🏗️', cls:'builders', name:'Sharmansh Builders', badge:'Now Open', bcls:'status-badge--live', href:'/sharmansh-builders', internal:true, tags:['Home Construction','Renovation','Lucknow'], desc:'Explore residential construction, renovation and planning with Sharmansh Builders in Lucknow.', cta:'Explore Sharmansh Builders' },
 ]
 
 const COMING = [
@@ -61,7 +62,9 @@ export default function Products() {
                   <p className="app-card__desc">{p.desc}</p>
                   <div className="tag-row">{p.tags.map(t=><span key={t} className="tag">{t}</span>)}</div>
                   <div className="prod-ctas">
-                      <a href={p.href} className="btn btn-grad" style={{ flex:1, justifyContent:'center' }}>{p.cta}</a>
+                      {p.internal
+                        ? <Link to={p.href} className="btn btn-grad" style={{ flex:1, justifyContent:'center' }}>{p.cta}</Link>
+                        : <a href={p.href} className="btn btn-grad" style={{ flex:1, justifyContent:'center' }}>{p.cta}</a>}
                       {p.cta2 && <a href={p.cta2href} className="btn btn-outline" style={{ flex:1, justifyContent:'center' }}>{p.cta2}</a>}
                   </div>
                 </div>

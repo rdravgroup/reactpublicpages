@@ -11,6 +11,7 @@ import './App.css'
 const Home     = lazy(() => import('./pages/Home.jsx'))
 const Services = lazy(() => import('./pages/Services.jsx'))
 const Products = lazy(() => import('./pages/Products.jsx'))
+const SharmanshBuilders = lazy(() => import('./pages/SharmanshBuilders.jsx'))
 const About    = lazy(() => import('./pages/About.jsx'))
 const Blog     = lazy(() => import('./pages/Blog.jsx'))
 const Contact  = lazy(() => import('./pages/Contact.jsx'))
@@ -62,6 +63,7 @@ function MarketingSite() {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/sharmansh-builders" element={<SharmanshBuilders />} />
           <Route path="/about" element={<About />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/study" element={<ReactStudy />} />

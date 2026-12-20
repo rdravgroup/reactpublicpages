@@ -114,6 +114,10 @@ export default function Navbar() {
                   <span className="dd-icon">🏠</span>
                   <span><span className="dd-label">Home Services</span><span className="dd-desc">Find local professionals</span></span>
                 </Link>
+                <Link to="/sharmansh-builders">
+                  <span className="dd-icon">🏗️</span>
+                  <span><span className="dd-label">Sharmansh Builders</span><span className="dd-desc">Home construction · Lucknow</span></span>
+                </Link>
                 <hr className="dd-divider" />
                 {[['💍','Shadi Portal','/products#shadi'],['🚗','CX Ride','/products#ride'],
                   ['🏷️','CX Classifieds','/products#olex'],['🏠','CX Housing','/products#housing'],
@@ -147,7 +151,8 @@ export default function Navbar() {
 
           {/* ── DESKTOP ACTIONS (hidden ≤991px) ── */}
           <div className="navbar__actions">
-            <div className="theme-switcher" ref={themeRef}>
+              <Link to="/products" className="navbar__apps-link"><span aria-hidden="true">▦</span> Apps</Link>
+              <div className="theme-switcher" ref={themeRef}>
               <button className="theme-toggle" onClick={() => setThemeOpen(o => !o)}
                 aria-label="Change colour theme" aria-expanded={themeOpen}>🎨</button>
               {themeOpen && (
@@ -203,6 +208,7 @@ export default function Navbar() {
             [INVOICE_URL,'🧾','Invoice Manager',true],
             [NEXT_DEAL_URL,'🏷️','Next Deal'],
             [HOME_SERVICES_URL,'🏠','Home Services'],
+            ['/sharmansh-builders','🏗️','Sharmansh Builders'],
             ['/products#shadi','💍','Shadi Portal'],
             ['/products#ride','🚗','CX Ride'],
             ['/products','📦','All Products'],

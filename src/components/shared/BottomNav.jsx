@@ -22,7 +22,7 @@ export default function BottomNav() {
             aria-label={item.label}
           >
             <span className="bottom-nav__icon">{item.icon}</span>
-            {item.label}
+            <span className="bottom-nav__label">{item.label}</span>
           </NavLink>
         ))}
       </div>

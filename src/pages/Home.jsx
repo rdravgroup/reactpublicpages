@@ -52,12 +52,34 @@ export default function Home() {
                 <span className="hero__dot" />
                 A Plutonea business platform
               </div>
+              <nav className="app-quick-links" aria-label="Open a Plutonea application">
+                <a href={INVOICE_URL} className="app-quick-link app-quick-link--invoice" aria-label="Open Invoice Manager">
+                  <span className="app-quick-link__icon" aria-hidden="true">🧾</span>
+                  <span className="app-quick-link__copy"><strong>Invoice Manager</strong><small>Billing</small></span>
+                  <span className="app-quick-link__arrow" aria-hidden="true">↗</span>
+                </a>
+                <Link to={NEXT_DEAL_URL} className="app-quick-link app-quick-link--deals" aria-label="Open Next Deal">
+                  <span className="app-quick-link__icon" aria-hidden="true">🏷️</span>
+                  <span className="app-quick-link__copy"><strong>Next Deal</strong><small>Buy &amp; sell</small></span>
+                  <span className="app-quick-link__arrow" aria-hidden="true">→</span>
+                </Link>
+                <Link to={HOME_SERVICES_URL} className="app-quick-link app-quick-link--services" aria-label="Open Home Services">
+                  <span className="app-quick-link__icon" aria-hidden="true">🏠</span>
+                  <span className="app-quick-link__copy"><strong>Home Services</strong><small>Book a service</small></span>
+                  <span className="app-quick-link__arrow" aria-hidden="true">→</span>
+                </Link>
+                <Link to="/sharmansh-builders" className="app-quick-link app-quick-link--builders" aria-label="Explore Sharmansh Builders">
+                  <span className="app-quick-link__icon" aria-hidden="true">🏗️</span>
+                  <span className="app-quick-link__copy"><strong>Sharmansh Builders</strong><small>Build your home</small></span>
+                  <span className="app-quick-link__arrow" aria-hidden="true">→</span>
+                </Link>
+              </nav>
               <h1 className="hero__h1 reveal delay-1">
                 One brand.<br />
                 Many ways to <span className="grad-text">get things done.</span>
               </h1>
               <p className="hero__sub reveal delay-2">
-                Explore Plutonea businesses in one place: billing software for businesses, a marketplace to buy and sell, and convenient home services. More businesses are coming.
+                Explore Plutonea businesses in one place: billing, local buying and selling, convenient home services, and home construction in Lucknow.
               </p>
               <div className="hero__cta reveal delay-3">
                 <Link to="/services" className="btn btn-grad btn-lg">Explore Services</Link>
@@ -75,6 +97,11 @@ export default function Home() {
 
             <div className="hero__visual reveal-right delay-2">
               <div className="hero__card float-1">
+              <div className="hero__platform-intro">
+                  <span className="hero__platform-kicker">One platform, growing possibilities</span>
+                  <h2>One Plutonea account. More ways to move forward.</h2>
+                  <p>Access billing, local deals, home services and home construction from one connected place.</p>
+                </div>
                 <div className="hero__apps">
                   <a href={INVOICE_URL} className="hero__app-tile">
                     <div className="hero__app-icon">🧾</div>
@@ -91,8 +118,12 @@ export default function Home() {
                     <div className="hero__app-name">Home Services</div>
                     <div className="hero__app-sub">Find help near you</div>
                   </Link>
-                </div>
-                <div className="code-snippet">
+                  <Link to="/sharmansh-builders" className="hero__app-tile">
+                    <div className="hero__app-icon">🏗️</div>
+                    <div className="hero__app-name">Sharmansh Builders</div>
+                    <div className="hero__app-sub">Construction in Lucknow</div>
+                  </Link>
+                </div>                <div className="code-snippet">
                   <div className="code-dots">
                     <span style={{ background: '#ff5f57' }} /><span style={{ background: '#febc2e' }} /><span style={{ background: '#28c840' }} />
                   </div>
@@ -172,6 +203,7 @@ export default function Home() {
               { icon:'🧾', cls:'invoice', name:'Invoice Manager', badge:'Live', bcls:'status-badge--live', link:INVOICE_URL, ext:true,  desc:'Full billing system with admin panel.' },
               { icon:'🏷️', cls:'olex', name:'Next Deal', badge:'Online', bcls:'status-badge--live', link:NEXT_DEAL_URL, ext:false, desc:'Buy and sell locally in one convenient marketplace.' },
               { icon:'🏠', cls:'housing', name:'Home Services', badge:'Online', bcls:'status-badge--live', link:HOME_SERVICES_URL, ext:false, desc:'Find trusted home services and professionals.' },
+              { icon:'🏗️', cls:'builders', name:'Sharmansh Builders', badge:'Now Open', bcls:'status-badge--live', link:'/sharmansh-builders', ext:false, desc:'Explore home construction, renovation and planning in Lucknow.' },
             ].map(p => (
               <div key={p.name} className="app-card reveal">
                 <div className="app-card__header">

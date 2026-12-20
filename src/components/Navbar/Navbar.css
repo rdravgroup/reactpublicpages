@@ -258,3 +258,22 @@
   .mobile-drawer         { display: none !important; }
   .drawer-backdrop       { display: none !important; }
 }
+
+@media (max-width: 991px) {
+  .navbar__inner { width: 100%; justify-content: space-between; }
+  .navbar__brand { margin-right: auto; }
+  .navbar__mobile-right { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .navbar { height: 60px; }
+  .navbar__inner { padding-inline: 14px; }
+  .navbar__logo { height: 30px; }
+  .hamburger { width: 44px; height: 44px; }
+}
+
+/* Direct route to the unified app directory. */
+.navbar__inner { max-width: 1600px; }
+.navbar__apps-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 15px; border: 1px solid var(--border-mid); border-radius: 999px; background: var(--bg-glass); color: var(--text-secondary); font-size: .86rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s, background .2s, transform .2s; }
+.navbar__apps-link span { color: var(--accent-1); font-size: 1.12rem; line-height: 1; }
+.navbar__apps-link:hover, .navbar__apps-link:focus-visible { color: var(--accent-1); border-color: var(--accent-1); background: var(--bg-surface); transform: translateY(-1px); }
+@media (max-width: 1199px) and (min-width: 992px) { .navbar__inner { padding-inline: 1rem; } .navbar__menu { margin-inline: .5rem; } .navbar__menu > li > a { padding-inline: 8px; } .navbar__apps-link { padding-inline: 11px; } }

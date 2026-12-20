@@ -120,7 +120,8 @@ export default function Contact() {
             <div className="card reveal delay-1 text-center">
               <div style={{ fontSize:'2rem', marginBottom:'.75rem' }}>✉️</div>
               <h5 className="card-title">Email</h5>
-              <a href="mailto:rdravgroup@gmail.com" className="info-link" style={{ display:'block' }}>rdravgroup@gmail.com</a>
+              <a href="mailto:info@plutonea.com" className="info-link" style={{ display:'block' }}>info@plutonea.com</a>
+              <a href="mailto:support@plutonea.com" className="info-link" style={{ display:'block' }}>support@plutonea.com</a>
             </div>
             <div className="card reveal delay-2 text-center">
               <div style={{ fontSize:'2rem', marginBottom:'.75rem' }}>🏢</div>

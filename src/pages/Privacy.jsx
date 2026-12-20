@@ -43,7 +43,7 @@ export default function Privacy() {
             <h3>Your rights</h3>
             <p style={{ color:'var(--text-secondary)' }}>
               You may request access, correction, or deletion of your personal data. Contact us at
-              <a href="mailto:privacy@plutonea.com" style={{ color:'var(--accent-1)' }}> privacy@plutonea.com</a>.
+              <a href="mailto:support@plutonea.com" style={{ color:'var(--accent-1)' }}> support@plutonea.com</a>.
             </p>
 
             <h3>Cookies</h3>
@@ -64,7 +64,7 @@ export default function Privacy() {
 
             <div style={{ marginTop:'1rem', borderTop:'1px solid var(--border-mid)', paddingTop:'1rem' }}>
               <p style={{ fontSize:'.9rem', color:'var(--text-muted)' }}>Last updated: April 17, 2026</p>
-              <p style={{ fontSize:'.9rem' }}>Questions? See our <Link to="/contact" style={{ color:'var(--accent-1)' }}>Contact page</Link> or email <a href="mailto:privacy@plutonea.com" style={{ color:'var(--accent-1)' }}>privacy@plutonea.com</a>.</p>
+              <p style={{ fontSize:'.9rem' }}>Questions? See our <Link to="/contact" style={{ color:'var(--accent-1)' }}>Contact page</Link> or email <a href="mailto:support@plutonea.com" style={{ color:'var(--accent-1)' }}>support@plutonea.com</a>.</p>
             </div>
           </div>
         </div>

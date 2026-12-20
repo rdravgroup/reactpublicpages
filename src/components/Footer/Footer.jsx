@@ -61,7 +61,7 @@ export default function Footer() {
             </Link>
             <p className="footer__tagline">
               Modern IT services and digital products — delivered with clarity from Lucknow, UP, India.<br />
-              <a href="mailto:rdravgroup@gmail.com">rdravgroup@gmail.com</a>
+              <a href="mailto:info@plutonea.com">info@plutonea.com</a>
               <br /><a href="tel:+918400087325">+91-8400087325</a>
               <br /><a href="https://wa.me/918400087325" target="_blank" rel="noreferrer">WhatsApp us</a>
             </p>
@@ -102,7 +102,7 @@ export default function Footer() {
               KH179 Anand Puram, STP Chauraha<br />
               Gomtinagar Extension<br />
               Lucknow – 226028, UP, India<br />
-              <a href="mailto:rdravgroup@gmail.com">rdravgroup@gmail.com</a>
+              <a href="mailto:support@plutonea.com">support@plutonea.com</a>
             </address>
 
             <h6 className="footer__heading" style={{ marginTop: '1.5rem' }}>Stay Updated</h6>
