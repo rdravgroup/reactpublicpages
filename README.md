@@ -157,9 +157,9 @@ Three themes persisted in `localStorage` under key `cxc-theme`:
 3. Add env vars in Netlify dashboard.
 
 ### Vercel
-Create `vercel.json` in root:
+The root `vercel.json` rewrites application routes to the SPA entry while Vercel serves existing static files normally.
 ```json
-{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }
+{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
 ```
 
 ### Manual / Nginx
@@ -169,6 +169,9 @@ location / {
   try_files $uri $uri/ /index.html;
 }
 ```
+
+### IIS or Apache origin
+The build copies `public/web.config` and `public/.htaccess` into `dist/`. Keep the matching file in the deployed web root so direct navigation and refreshes of React routes (for example `/contact` or `/study/react`) serve `index.html`. If Cloudflare proxies the domain, configure this fallback at the origin hosting `dist/`; Cloudflare DNS/proxy settings alone do not provide React Router fallback.
 
 
 ## Unified Plutonea Portal
