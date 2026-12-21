@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext.jsx'
+import { endpoints, readSession } from '../../plutonea/api.ts'
 import logoColor from '../../assets/plutonea-horizontal-color.svg'
 import logoReverse from '../../assets/plutonea-horizontal-reverse.svg'
 import './Navbar.css'
@@ -22,7 +23,35 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobSub,     setMobSub]     = useState(null)
   const [themeOpen,  setThemeOpen]  = useState(false)
+  const [plutoneaUser, setPlutoneaUser] = useState(null)
   const themeRef = useRef(null)
+
+  useEffect(() => {
+    let alive = true
+    const loadAccount = async () => {
+      const session = readSession()
+      if (!session?.accessToken) { if (alive) setPlutoneaUser(null); return }
+      try {
+        const profile = await endpoints.me()
+        if (alive) setPlutoneaUser(profile)
+      } catch {
+        // Keep the header signed in during a brief profile API outage. The email
+        // claim provides a useful display name until the profile endpoint recovers.
+        try {
+          const payload = session.accessToken.split('.')[1]
+          const claims = payload ? JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) : {}
+          const email = claims.email || claims['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'] || ''
+          if (alive) setPlutoneaUser({ fullName: email ? String(email).split('@')[0].replace(/[._-]+/g, ' ') : 'My account' })
+        } catch { if (alive) setPlutoneaUser({ fullName: 'My account' }) }
+      }
+    }
+    void loadAccount()
+    const onStorage = (event) => { if (!event.key || event.key === 'plutonea.session' || event.key === 'haven.session') void loadAccount() }
+    const onSessionChange = () => void loadAccount()
+    window.addEventListener('storage', onStorage)
+    window.addEventListener('plutonea:session-changed', onSessionChange)
+    return () => { alive = false; window.removeEventListener('storage', onStorage); window.removeEventListener('plutonea:session-changed', onSessionChange) }
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -152,6 +181,7 @@ export default function Navbar() {
           {/* ── DESKTOP ACTIONS (hidden ≤991px) ── */}
           <div className="navbar__actions">
               <Link to="/products" className="navbar__apps-link"><span aria-hidden="true">▦</span> Apps</Link>
+              <Link to={plutoneaUser ? '/profile' : '/login?return=%2F'} className="navbar__login-link">{plutoneaUser ? `Hi, ${String(plutoneaUser.fullName || 'My account').trim().split(/\s+/)[0]}` : 'Sign in'}</Link>
               <div className="theme-switcher" ref={themeRef}>
               <button className="theme-toggle" onClick={() => setThemeOpen(o => !o)}
                 aria-label="Change colour theme" aria-expanded={themeOpen}>🎨</button>
@@ -194,6 +224,9 @@ export default function Navbar() {
         <NavLink to="/" className={({ isActive }) => `mob-link${isActive ? ' active' : ''}`}
           onClick={() => setMobileOpen(false)}>
           🏠 &nbsp;Home
+        </NavLink>
+        <NavLink to={plutoneaUser ? '/profile' : '/login?return=%2F'} className="mob-link" onClick={() => setMobileOpen(false)}>
+          👤 &nbsp;{plutoneaUser ? `My account · ${String(plutoneaUser.fullName || 'My account').trim().split(/\s+/)[0]}` : 'Sign in to Plutonea'}
         </NavLink>
 
           {[

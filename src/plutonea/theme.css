@@ -355,6 +355,21 @@
 :root[data-theme] .auth-policy-heading button { color: var(--muted); }
 
 .auth-story-intro { max-width: 390px; margin: 0 0 22px; font-size: 14px; line-height: 1.65; }
+.auth-logo-link { display: inline-flex; align-items: center; width: min(220px, 58vw); margin: 0 0 38px; }
+.auth-logo { display: block; width: 100%; height: auto; max-height: 56px; object-fit: contain; object-position: left center; }
+.auth-platform-visual { position: relative; display: grid; place-items: center; width: min(100%, 420px); aspect-ratio: 1.7; margin: 8px 0 0; }
+.auth-platform-orbit { position: absolute; width: 72%; height: 72%; border: 1px solid rgb(255 255 255 / 20%); border-radius: 50%; transform: rotate(-22deg) scaleY(.56); }
+.auth-platform-orbit.orbit-two { width: 54%; height: 110%; transform: rotate(45deg) scaleY(.54); border-color: rgb(255 255 255 / 14%); }
+.auth-platform-core { position: relative; display: grid; place-items: center; width: 112px; height: 112px; border: 1px solid rgb(255 255 255 / 26%); border-radius: 30px; background: rgb(255 255 255 / 13%); box-shadow: 0 24px 65px rgb(17 24 39 / 24%); backdrop-filter: blur(12px); }
+.auth-platform-core img { width: 70px; height: 70px; }
+.auth-platform-node { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 15px; background: rgb(255 255 255 / 14%); color: #fff; box-shadow: 0 10px 30px rgb(17 24 39 / 14%); backdrop-filter: blur(10px); }
+.auth-platform-node.node-one { top: 12%; left: 17%; }
+.auth-platform-node.node-two { right: 12%; top: 24%; }
+.auth-platform-node.node-three { bottom: 9%; left: 30%; }
+.auth-email-entry { display: block; width: fit-content; margin: 15px auto 0; padding: 7px 4px; border: 0; background: transparent; color: var(--accent-1); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.auth-email-entry:hover { text-decoration: underline; text-underline-offset: 3px; }
+.auth-email-back { margin-top: 8px; }
+.mobile-auth-brand img { display: block; width: 150px; max-width: 48vw; height: auto; }
 .auth-offerings { display: grid; width: min(100%, 470px); gap: 10px; }
 .auth-offering { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 12px; padding: 13px 14px; border: 1px solid; border-radius: 13px; }
 .auth-offering-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; }
@@ -373,8 +388,90 @@
 :root[data-theme] .auth-terms { margin: 14px 0 0; font-size: 11px; line-height: 1.55; }
 
 @media (max-width: 780px) {
+  .auth-logo-link { margin-bottom: 20px; }
+  .auth-platform-visual { width: min(100%, 280px); aspect-ratio: 2.05; margin: 0 auto; }
+  .auth-platform-core { width: 76px; height: 76px; border-radius: 23px; }
+  .auth-platform-core img { width: 50px; height: 50px; }
+  .auth-platform-node { width: 34px; height: 34px; border-radius: 12px; }
   .auth-story-intro { font-size: 13px; }
   .auth-company-note { margin-top: 18px; }
+}
+
+/* Auth follows the same selected Plutonea theme as the main site and portal. */
+:root[data-theme] .auth-page { min-height: calc(100vh - 64px); background: var(--bg-base); color: var(--text-primary); }
+:root[data-theme] .auth-story { background: linear-gradient(145deg, color-mix(in srgb, var(--accent-1) 76%, #111827), var(--accent-2)); color: #fff; }
+:root[data-theme] .auth-story h1 { color: #fff; }
+:root[data-theme] .auth-story > .eyebrow,
+:root[data-theme] .auth-story-intro { color: rgb(255 255 255 / 78%); }
+:root[data-theme] .auth-story-bottom { color: rgb(255 255 255 / 84%); }
+:root[data-theme] .auth-story-bottom svg { color: #c7ef84; }
+:root[data-theme] .auth-offering { border-color: rgb(255 255 255 / 20%); background: rgb(255 255 255 / 8%); }
+:root[data-theme] .auth-offering-icon { background: rgb(255 255 255 / 13%); color: #fff; }
+:root[data-theme] .auth-offering strong { color: #fff; }
+:root[data-theme] .auth-offering p { color: rgb(255 255 255 / 75%); }
+:root[data-theme] .auth-form-side { background: var(--bg-base); }
+:root[data-theme] .auth-box h2 { color: var(--text-primary); }
+:root[data-theme] .auth-intro,
+:root[data-theme] .auth-terms { color: var(--text-secondary); }
+:root[data-theme] .auth-company-note { background: var(--bg-glass); border-color: var(--border); }
+:root[data-theme] .auth-company-note p { color: var(--text-secondary); }
+:root[data-theme] .auth-company-label,
+:root[data-theme] .auth-terms a { color: var(--accent-1); }
+.auth-method-divider { display: flex; align-items: center; gap: 12px; margin: 17px 0 12px; color: var(--text-muted); font-size: 11px; }
+.auth-method-divider::before,
+.auth-method-divider::after { content: ''; height: 1px; flex: 1; background: var(--border-mid); }
+.auth-otp-form { display: grid; gap: 9px; }
+.auth-otp-form label { margin-top: 2px; color: var(--text-secondary); font-size: 12px; font-weight: 700; }
+.auth-otp-form input { width: 100%; min-height: 46px; border: 1px solid var(--border); border-radius: 10px; padding: 0 13px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 14px; outline: none; }
+.auth-otp-form input:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-1) 16%, transparent); }
+.auth-otp-form input:disabled { opacity: .7; }
+.auth-otp-form .button { margin-top: 4px; }
+.auth-otp-feedback { margin: 3px 0; padding: 10px 12px; border-radius: 9px; font-size: 12px; line-height: 1.45; }
+.auth-otp-feedback.success { background: color-mix(in srgb, #39a96b 12%, var(--bg-card)); color: #24734a; }
+.auth-otp-feedback.error { background: color-mix(in srgb, #e5484d 10%, var(--bg-card)); color: #b4232a; }
+.auth-otp-change { justify-self: start; padding: 5px 0; border: 0; background: transparent; color: var(--accent-1); font-size: 12px; font-weight: 700; }
+.auth-otp-change:disabled { opacity: .55; cursor: wait; }
+@media (min-width: 781px) {
+  :root[data-theme] .auth-story { padding-inline: clamp(38px, 6vw, 110px); }
+  :root[data-theme] .auth-offerings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-theme] .auth-offering { min-height: 88px; }
+}
+
+/* Keep authentication content on a deliberate grid instead of spreading it down the page. */
+:root[data-theme] .plutonea-portal .auth-page { min-height: calc(100svh - 84px); grid-template-columns: minmax(0, 1.04fr) minmax(430px, .96fr); }
+:root[data-theme] .plutonea-portal .auth-story { min-height: calc(100svh - 84px); align-items: flex-start; justify-content: center; padding: 116px clamp(42px, 6vw, 96px) 62px; }
+:root[data-theme] .plutonea-portal .auth-logo-link { position: absolute; top: 34px; left: clamp(42px, 6vw, 96px); width: 178px; margin: 0; }
+:root[data-theme] .plutonea-portal .auth-story > .eyebrow { margin: 0 0 14px; font-size: 10px; letter-spacing: .16em; }
+:root[data-theme] .plutonea-portal .auth-story h1 { max-width: 560px; margin: 0; font-size: clamp(42px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.055em; }
+:root[data-theme] .plutonea-portal .auth-story-intro { max-width: 430px; margin: 17px 0 2px; font-size: 15px; line-height: 1.7; }
+:root[data-theme] .plutonea-portal .auth-platform-visual { width: min(100%, 380px); margin: 5px 0 0; }
+:root[data-theme] .plutonea-portal .auth-story-bottom { margin-top: 0; font-size: 12px; letter-spacing: .01em; }
+:root[data-theme] .plutonea-portal .auth-form-side { min-width: 0; padding: clamp(30px, 5vw, 68px); }
+:root[data-theme] .plutonea-portal .auth-box { width: min(100%, 430px); padding: clamp(26px, 3vw, 38px); border: 1px solid var(--border); border-radius: 22px; background: var(--bg-card); box-shadow: 0 22px 70px rgba(20, 26, 46, .10); }
+:root[data-theme] .plutonea-portal .mobile-auth-brand { display: none; }
+:root[data-theme] .plutonea-portal .auth-box > .eyebrow { display: block; margin: 0 0 9px; color: var(--accent-1); font-size: 10px; letter-spacing: .14em; }
+:root[data-theme] .plutonea-portal .auth-box h2 { font-size: clamp(27px, 2.4vw, 34px); line-height: 1.14; letter-spacing: -.04em; }
+:root[data-theme] .plutonea-portal .auth-intro { margin: 9px 0 23px; font-size: 13px; line-height: 1.55; }
+:root[data-theme] .plutonea-portal .auth-box > .button { min-height: 50px; margin-top: 0; border-radius: 12px; }
+:root[data-theme] .plutonea-portal .auth-email-entry { margin-top: 18px; font-size: 13px; }
+:root[data-theme] .plutonea-portal .auth-method-divider { margin: 19px 0 15px; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+:root[data-theme] .plutonea-portal .auth-otp-form { gap: 10px; }
+:root[data-theme] .plutonea-portal .auth-otp-form .button { min-height: 48px; margin-top: 5px; }
+:root[data-theme] .plutonea-portal .auth-box .auth-terms { margin: 22px 0 0; padding-top: 15px; border-top: 1px solid var(--border); font-size: 11px; line-height: 1.55; }
+
+@media (min-width: 781px) and (max-width: 1050px) {
+  :root[data-theme] .plutonea-portal .auth-page { grid-template-columns: minmax(0, .92fr) minmax(410px, 1.08fr); }
+  :root[data-theme] .plutonea-portal .auth-story { padding-inline: 38px; }
+  :root[data-theme] .plutonea-portal .auth-logo-link { left: 38px; width: 155px; }
+  :root[data-theme] .plutonea-portal .auth-platform-visual { width: min(100%, 300px); }
+}
+@media (max-width: 780px) {
+  :root[data-theme] .plutonea-portal .auth-page { min-height: calc(100svh - 69px); grid-template-columns: minmax(0, 1fr); }
+  :root[data-theme] .plutonea-portal .auth-form-side { min-height: calc(100svh - 69px); padding: 26px 18px max(28px, env(safe-area-inset-bottom)); align-items: center; }
+  :root[data-theme] .plutonea-portal .auth-box { width: min(100%, 440px); padding: clamp(22px, 6vw, 30px); border-radius: 20px; }
+  :root[data-theme] .plutonea-portal .mobile-auth-brand { display: inline-flex; margin: 0 0 28px; }
+  :root[data-theme] .plutonea-portal .auth-box h2 { font-size: clamp(27px, 7vw, 32px); }
+  :root[data-theme] .plutonea-portal .auth-email-entry { margin-top: 15px; }
 }
 
 .auth-policy-scrim { z-index: 80; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); }

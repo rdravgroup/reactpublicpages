@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeftRight, ArrowRight, BadgeCheck, Bell, CalendarDays, Check, ChevronDown, Heart, House, LogOut, MapPin, Menu, MessageCircle, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, Store, Trash2, UserRound, Wrench, X } from 'lucide-react'
-import { endpoints, googleSignInUrl, type Address, type Booking, type City, type PartnerApplication, type PartnerListing, type PlaceSearchResult, type Service } from './api'
+import plutoneaLogo from '../assets/plutonea-horizontal-color.svg'
+import plutoneaIcon from '../assets/plutonea-icon-color.svg'
+import { endpoints, resolveGoogleSignInUrl, writeSession, type Address, type Booking, type City, type PartnerApplication, type PartnerListing, type PlaceSearchResult, type Service } from './api'
 import { useAuth, useCart, useWishlist } from './state'
 import { MarketplaceFavoritesPage, MarketplaceNotificationsPage, MarketplacePage, PostMarketplaceAdPage } from '../features/classifieds/NextDealPages'
 import { MarketplaceDetailPage, MyMarketplaceAdsPage, MarketplaceAdminPanel, MarketplaceChatsPage, MarketplaceChatThreadPage } from '../features/classifieds/MarketplacePages'
@@ -107,7 +109,7 @@ function Header() {
       </div>
       <div className="header-actions">
         {!location.pathname.startsWith('/classifieds') && !location.pathname.startsWith('/chats') && !location.pathname.startsWith('/marketplace') && <Link to="/cart" className="icon-button cart-link" aria-label="Home services cart"><ShoppingCart size={20} />{count > 0 && <span className="cart-count">{count}</span>}</Link>}
-        <div className="account-wrap">{!ready ? <button className="button button-outline session-account-check" type="button" disabled><span className="session-account-spinner" /> Checking account…</button> : user ? <button className="account-button" onClick={() => setMenuOpen(!menuOpen)}><span className="avatar">{user.fullName.slice(0, 1).toUpperCase()}</span><span className="account-name">{user.fullName.split(' ')[0]}</span><ChevronDown size={15} /></button> : <Link className="button button-dark sign-in" to="/login">Sign in</Link>}
+        <div className="account-wrap">{!ready ? <button className="button button-outline session-account-check" type="button" disabled><span className="session-account-spinner" /> Checking account…</button> : user ? <button className="account-button" onClick={() => setMenuOpen(!menuOpen)}><span className="avatar">{user.fullName.slice(0, 1).toUpperCase()}</span><span className="account-name">{user.fullName.split(' ')[0]}</span><ChevronDown size={15} /></button> : <Link className="button button-dark sign-in" to={`/login?return=${encodeURIComponent(location.pathname + location.search)}`}>Sign in</Link>}
           {menuOpen && user && <div className="account-menu" aria-label="Your account menu">
             <div className="menu-email"><span className="account-menu-avatar"><UserRound size={16} /></span><span>{user.email}</span></div>
             <Link className="account-menu-item" to="/profile" onClick={() => setMenuOpen(false)}><UserRound size={17} /><span>My profile</span></Link>
@@ -270,6 +272,14 @@ function LocationDialog({ onClose }: { onClose: () => void }) {
 
 function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const location = useLocation()
+  const navigate = useNavigate()
+  const auth = useAuth()
+  const [email, setEmail] = useState('')
+  const [code, setCode] = useState('')
+  const [showEmailLogin, setShowEmailLogin] = useState(false)
+  const [codeSent, setCodeSent] = useState(false)
+  const [authBusy, setAuthBusy] = useState(false)
+  const [authFeedback, setAuthFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
   const [policy, setPolicy] = useState<'terms' | 'privacy' | null>(() => location.hash === '#terms' || location.hash === '#privacy' ? location.hash.slice(1) as 'terms' | 'privacy' : null)
   const policyCloseRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -284,44 +294,89 @@ function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const closePolicy = () => { setPolicy(null); window.history.replaceState(null, '', `${location.pathname}${location.search}`) }
   const oauthError = new URLSearchParams(location.search).get('oauth_error')
   const message = oauthError ? 'Google sign-in could not be completed. Please try again.' : ''
-  const beginOAuth = () => {
+  const beginOAuth = async () => {
     sessionStorage.setItem('plutonea.post-oauth-path', new URLSearchParams(location.search).get('return') || (mode === 'register' ? '/profile' : '/'))
     sessionStorage.removeItem('haven.post-oauth-path')
-    window.location.assign(googleSignInUrl)
+    try { window.location.assign(await resolveGoogleSignInUrl()) }
+    catch (error) { setAuthFeedback({ kind: 'error', text: error instanceof Error ? error.message : 'Google sign-in is temporarily unavailable.' }) }
+  }
+  const requestEmailCode = async (event: FormEvent) => {
+    event.preventDefault()
+    setAuthBusy(true)
+    setAuthFeedback(null)
+    try {
+      const result = await endpoints.requestEmailLoginCode(email.trim())
+      setCodeSent(true)
+      setAuthFeedback({ kind: 'success', text: result.message || 'Check your inbox for a sign-in code.' })
+    } catch (error) {
+      setAuthFeedback({ kind: 'error', text: error instanceof Error ? error.message : 'Could not send a sign-in code. Please try again.' })
+    } finally { setAuthBusy(false) }
+  }
+  const verifyEmailCode = async (event: FormEvent) => {
+    event.preventDefault()
+    setAuthBusy(true)
+    setAuthFeedback(null)
+    try {
+      await endpoints.verifyEmailLoginCode(email.trim(), code)
+      await auth.refreshUser()
+      const target = new URLSearchParams(location.search).get('return') || (mode === 'register' ? '/profile' : '/')
+      navigate(target.startsWith('/') ? target : '/', { replace: true })
+    } catch (error) {
+      setAuthFeedback({ kind: 'error', text: error instanceof Error ? error.message : 'That code could not be verified. Request a new one and try again.' })
+    } finally { setAuthBusy(false) }
   }
   return <div className="auth-page">
     <section className="auth-story" aria-labelledby="auth-story-title">
-      <Link to="/" className="brand brand-light"><span className="brand-mark">p</span><span>plutonea<span className="brand-dot">.</span></span></Link>
-      <span className="eyebrow">ONE ACCOUNT · TWO WAYS TO FIND MORE</span>
-      <h1 id="auth-story-title">Good help.<br />Great finds.</h1>
-      <p className="auth-story-intro">Plutonea brings trusted home services and local discoveries together in one simple account.</p>
-      <div className="auth-offerings">
-        <article className="auth-offering"><span className="auth-offering-icon"><House size={19} /></span><div><strong>Home Services</strong><p>Find and book help for the everyday jobs around your home.</p></div></article>
-        <article className="auth-offering"><span className="auth-offering-icon"><Store size={19} /></span><div><strong>Next Deal</strong><p>Discover local ads, post your own, and chat directly with people.</p></div></article>
+      <Link to="/" className="auth-logo-link"><img className="auth-logo" src={plutoneaLogo} alt="Plutonea" /></Link>
+      <span className="eyebrow">ONE PLUTONEA PLATFORM</span>
+      <h1 id="auth-story-title">One place.<br />More possibilities.</h1>
+      <p className="auth-story-intro">A connected digital platform that brings useful tools and services together, with one account to access them.</p>
+      <div className="auth-platform-visual" aria-hidden="true">
+        <div className="auth-platform-orbit orbit-one" /><div className="auth-platform-orbit orbit-two" />
+        <div className="auth-platform-core"><img src={plutoneaIcon} alt="" /></div>
+        <span className="auth-platform-node node-one"><Sparkles size={17} /></span>
+        <span className="auth-platform-node node-two"><ArrowLeftRight size={17} /></span>
+        <span className="auth-platform-node node-three"><ShieldCheck size={17} /></span>
       </div>
-      <div className="auth-story-bottom"><span><ShieldCheck size={17} /> Secure Google sign-in</span><span><Star fill="currentColor" size={15} /> One profile across Plutonea</span></div>
+      <div className="auth-story-bottom"><span>One account. A growing Plutonea experience.</span></div>
     </section>
     <section className="auth-form-side" aria-label="Sign in and Plutonea information"><div className="auth-box">
-      <Link to="/" className="mobile-auth-brand"><span className="brand-mark">p</span> plutonea.</Link>
+      <Link to="/" className="mobile-auth-brand"><img src={plutoneaLogo} alt="Plutonea" /></Link>
       <span className="eyebrow">{mode === 'login' ? 'WELCOME TO PLUTONEA' : 'CREATE YOUR PLUTONEA ACCOUNT'}</span>
       <h2>{mode === 'login' ? 'One account for it all.' : 'Get started securely.'}</h2>
-      <p className="auth-intro">Continue with Google to book services, post a Next Deal ad, or chat with a buyer or seller.</p>
+      <p className="auth-intro">Choose how you would like to sign in to your Plutonea account.</p>
       {message && <ErrorBanner message={message} />}
-      <button className="button button-dark button-full" onClick={beginOAuth}><span className="google-g">G</span> Continue with Google <ArrowRight size={16} /></button>
-      <section className="auth-company-note"><span className="auth-company-label">ABOUT PLUTONEA</span><p>We connect people with useful home services and a place to discover or share local listings.</p></section>
+      <button type="button" className="button button-dark button-full" onClick={beginOAuth}><span className="google-g">G</span> Continue with Google <ArrowRight size={16} /></button>
+      {!showEmailLogin && <button type="button" className="auth-email-entry" onClick={() => { setShowEmailLogin(true); setAuthFeedback(null) }}>Use email and a one-time code instead</button>}
+      {showEmailLogin && <>
+      <div className="auth-method-divider"><span>email verification</span></div>
+      <form className="auth-otp-form" onSubmit={codeSent ? verifyEmailCode : requestEmailCode}>
+        <label htmlFor="auth-email">Email address</label>
+        <input id="auth-email" type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" disabled={codeSent || authBusy} />
+        {codeSent && <>
+          <label htmlFor="auth-email-code">6-digit sign-in code</label>
+          <input id="auth-email-code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={event => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="Enter code from email" />
+        </>}
+        {authFeedback && <p className={`auth-otp-feedback ${authFeedback.kind}`} role="status">{authFeedback.text}</p>}
+        <button className="button button-outline button-full" type="submit" disabled={authBusy || !email.trim() || (codeSent && code.length !== 6)}>{authBusy ? 'Please wait…' : codeSent ? 'Verify code and sign in' : 'Send sign-in code'} <ArrowRight size={16} /></button>
+        {codeSent && <button className="auth-otp-change" type="button" disabled={authBusy} onClick={() => { setCodeSent(false); setCode(''); setAuthFeedback(null) }}>Use a different email</button>}
+      </form>
+      <button type="button" className="auth-email-entry auth-email-back" onClick={() => { setShowEmailLogin(false); setCodeSent(false); setCode(''); setAuthFeedback(null) }}>Back to Google sign-in</button>
+      </>}
+      <div className="auth-trust-note"><ShieldCheck size={16} /><span>Secure sign-in to your Plutonea account</span></div>
       <p className="auth-terms">By continuing, you agree to the <a href="#terms" onClick={() => setPolicy('terms')}>Terms</a> and acknowledge the <a href="#privacy" onClick={() => setPolicy('privacy')}>Privacy Policy</a>.</p>
     </div></section>
     {policy && <div className="modal-scrim auth-policy-scrim" role="presentation" onClick={event => { if (event.target === event.currentTarget) closePolicy() }}><section className="modal-card auth-policy-modal" role="dialog" aria-modal="true" aria-labelledby="auth-policy-title" aria-describedby="auth-policy-intro"><div className="modal-heading"><div><span className="eyebrow">PLUTONEA · {policy === 'terms' ? 'TERMS OF USE' : 'PRIVACY'}</span><h2 id="auth-policy-title">{policy === 'terms' ? 'Terms of Use' : 'Privacy Policy'}</h2></div><button ref={policyCloseRef} type="button" className="icon-button" onClick={closePolicy} aria-label="Close policy"><X /></button></div>
       <div className="auth-policy-content" id="auth-policy-intro">{policy === 'terms' ? <>
         <p className="auth-policy-lead">Plutonea brings Home Services and Next Deal together. These terms explain the basic rules for using both parts of the platform.</p>
-        <h3>1. Your account</h3><p>Sign in with your own Google account and keep your profile information accurate. You are responsible for activity carried out through your account. Do not impersonate another person or use the platform to break the law or harm others.</p>
+        <h3>1. Your account</h3><p>Sign in with your own Google account or verify an email address using a one-time code. Keep your profile information accurate. You are responsible for activity carried out through your account. Do not impersonate another person or use the platform to break the law or harm others.</p>
         <h3>2. Home Services</h3><p>Plutonea helps customers discover and book services offered by service partners. Review the service, price, schedule, address, and any displayed cancellation terms before confirming a booking. Partners are responsible for the services they provide; Plutonea may review partner applications and service listings before making them available.</p>
         <h3>3. Next Deal listings and chats</h3><p>Users may post genuine, lawful ads and contact other users through chat. Provide accurate descriptions and images, and only post content you have the right to share. Buyers and sellers arrange item inspection, test drives, payment, and handover directly with each other. Plutonea does not collect payment for Next Deal transactions.</p>
         <h3>4. Safety and moderation</h3><p>Do not post misleading, unlawful, abusive, or unsafe content. Plutonea may review, limit, or remove content or access when needed to protect users, enforce these terms, or comply with law.</p>
         <h3>5. Platform availability</h3><p>We work to keep Plutonea available and useful, but some features may change or be temporarily unavailable for maintenance, security, or operational reasons.</p>
       </> : <>
         <p className="auth-policy-lead">This policy describes the information Plutonea uses to provide Home Services and Next Deal features.</p>
-        <h3>1. Information you provide</h3><p>When you sign in, Google shares basic account information such as your name, email address, and profile image. You may also provide a phone number, service address, booking details, ad text and images, and chat messages.</p>
+        <h3>1. Information you provide</h3><p>When you sign in with Google, Google shares basic account information such as your name, email address, and profile image. When you choose email sign-in, Plutonea uses your email address to send a one-time verification code. You may also provide a phone number, service address, booking details, ad text and images, and chat messages.</p>
         <h3>2. How information is used</h3><p>We use this information to create and secure your account, show services and ads for your selected area, manage bookings, publish and moderate listings, enable chats, and provide support and platform safety.</p>
         <h3>3. Who may receive information</h3><p>Information is shared as needed to provide a feature you use: a service partner receives relevant booking details; chat participants see messages exchanged in that conversation; and a payment provider processes Home Services payments when applicable. Next Deal payments are arranged directly between buyers and sellers and are not processed by Plutonea.</p>
         <h3>4. Location and public content</h3><p>Your selected city and service address help with local discovery and bookings. Ads and images you submit may be visible to other users. Avoid including private or sensitive information in public listings.</p>

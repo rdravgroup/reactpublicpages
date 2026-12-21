@@ -1,9 +1,30 @@
-const API_URL = (import.meta.env.VITE_PLUTONEA_API_URL || import.meta.env.VITE_API_URL || 'https://plutonea-homeservice-nextdeal.runasp.net').replace(/\/$/, '')
+const API_URL = (import.meta.env.VITE_PLUTONEA_API_URL || import.meta.env.VITE_API_URL || 'https://market.plutonea.com').replace(/\/$/, '')
+const API_FALLBACK_URL = (import.meta.env.VITE_PLUTONEA_FALLBACK_API_URL || 'https://market.plutonea.com').replace(/\/$/, '')
+const isLocalApi = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(API_URL)
+
+async function fetchApi(path: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(`${API_URL}${path}`, init)
+  } catch (error) {
+    // In local development, use the deployed API only when the local server cannot connect.
+    // HTTP errors from a reachable local API are returned as-is and never trigger fallback.
+    if (!import.meta.env.DEV || !isLocalApi || API_URL === API_FALLBACK_URL) throw error
+    return fetch(`${API_FALLBACK_URL}${path}`, init)
+  }
+}
 const SESSION_KEY = 'plutonea.session'
 const LEGACY_SESSION_KEY = 'haven.session'
 
 export type Role = 'Customer' | 'Professional' | 'Admin'
 export type Session = {
+  accessToken: string
+  refreshToken: string
+  role: Role
+  profileStatus: string
+  requestedRole?: Role | null
+  partnerApplicationStatus?: string | null
+}
+export type EmailOtpAuthResult = {
   accessToken: string
   refreshToken: string
   role: Role
@@ -73,6 +94,7 @@ export function writeSession(session: Session | null) {
   if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session))
   else localStorage.removeItem(SESSION_KEY)
   localStorage.removeItem(LEGACY_SESSION_KEY)
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('plutonea:session-changed'))
 }
 
 // OAuth redirects back to the SPA with its app tokens in the URL. Consume them
@@ -106,6 +128,15 @@ export function consumeOAuthCallback(): boolean {
 consumeOAuthCallback()
 
 export const googleSignInUrl = `${API_URL}/api/v1/auth/google-signin`
+export async function resolveGoogleSignInUrl(): Promise<string> {
+  if (!import.meta.env.DEV || !isLocalApi) return googleSignInUrl
+  try {
+    await fetch(`${API_URL}/health`, { method: 'GET', cache: 'no-store' })
+    return googleSignInUrl
+  } catch {
+    return `${API_FALLBACK_URL}/api/v1/auth/google-signin`
+  }
+}
 
 function accessTokenRole(accessToken: string): Role | null {
   try {
@@ -142,7 +173,7 @@ async function refreshSession(): Promise<boolean> {
       if (current.refreshToken !== startingSession.refreshToken) return true
 
       try {
-        const response = await fetch(`${API_URL}/api/v1/auth/refresh`, {
+        const response = await fetchApi(`/api/v1/auth/refresh`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ refreshToken: startingSession.refreshToken }),
         })
@@ -187,7 +218,7 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   if (options.body !== undefined && !isFormData) headers['Content-Type'] = 'application/json'
   const session = readSession()
   if (options.auth !== false && session?.accessToken) headers.Authorization = `Bearer ${session.accessToken}`
-  let response = await fetch(`${API_URL}${path}`, {
+  let response = await fetchApi(path, {
     method: options.method || 'GET', headers,
     body: options.body === undefined ? undefined : isFormData ? options.body as FormData : JSON.stringify(options.body),
   })
@@ -204,6 +235,19 @@ export async function api<T>(path: string, options: { method?: string; body?: un
 }
 
 export const endpoints = {
+  requestEmailLoginCode: (email: string) => api<{ message: string }>('/api/v1/auth/email-otp/request', { method: 'POST', body: { email }, auth: false }),
+  verifyEmailLoginCode: async (email: string, code: string) => {
+    const result = await api<EmailOtpAuthResult>('/api/v1/auth/email-otp/verify', { method: 'POST', body: { email, code }, auth: false })
+    writeSession({
+      accessToken: result.accessToken,
+      refreshToken: result.refreshToken,
+      role: result.role,
+      profileStatus: result.profileStatus,
+      requestedRole: result.requestedRole,
+      partnerApplicationStatus: result.partnerApplicationStatus,
+    })
+    return result
+  },
   me: async () => {
     const profile = await api<CurrentUser>('/api/v1/auth/me')
     const session = readSession()
