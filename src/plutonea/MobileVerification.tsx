@@ -122,7 +122,7 @@ export function AdminMobileVerificationPanel() {
     try { const result = await endpoints.saveAdminMobileVerificationSettings({ provider }); setSettings(result); setMessage(provider === 'WhatsApp' ? 'WhatsApp Cloud API verification is enabled.' : 'Mobile verification is disabled.'); }
     catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
-  const ready = !!settings?.businessWhatsAppNumber && settings.webhookVerifyTokenConfigured
+  const ready = !!settings?.businessWhatsAppNumber && settings.webhookVerifyTokenConfigured && settings.appSecretConfigured
   return <section className="panel-card dashboard-panel mobile-verification-admin"><div className="panel-title-row"><div><span className="eyebrow">ACCOUNT SECURITY</span><h2>WhatsApp mobile verification</h2><p>Incoming messages verify the sender automatically. Admins configure the method here; they do not review or approve individual users.</p></div><button className="text-button" onClick={() => void reload()}>Refresh</button></div>
     {error && <p className="error-banner" role="alert">{error}</p>}{message && <p className="success-note" role="status">{message}</p>}
     <form className="verification-settings-form" onSubmit={save}>
